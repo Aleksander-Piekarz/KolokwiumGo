@@ -1,0 +1,39 @@
+{{ define "az" }}
+    {{ template "header" .Title }}
+    {{ template "split" "Filmy alfabetycznie" }}
+    {{ template "letters" .Letters }}
+    {{ template "footer" }}
+{{ end }}
+
+{{ define "azletter" }}
+    {{ template "header" .Title }}
+    {{ template "split" .Title }}
+    {{ template "list" .Movies }}
+    {{ template "footer" }}
+{{ end }}
+
+{{ define "letters" }}
+    <section class="hero">
+      <div>
+        <br><br>
+        <div class="title">Wybierz literę filmu</div>
+        <br><br>
+        {{ range . }}
+            <a href="/a-z/{{ . }}" class="cta-btn">{{ . }}</a> 
+        {{ end }}
+      </div>
+      <div class="hero-overlay"></div>
+    </section>
+{{ end }}
+
+{{ define "list" }}
+    <section class="hero">
+      <div>
+        <br><br>
+        {{ range . }}
+            <a href="/movie/{{ .Id }}" class="cta-btn">{{ .Title }}</a> 
+        {{ end }}
+      </div>
+      <div class="hero-overlay"></div>
+    </section>
+{{ end }}

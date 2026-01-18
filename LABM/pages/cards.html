@@ -1,0 +1,19 @@
+{{ define "cards" }}
+    <div class="film-grid">
+    {{ range . }}
+      {{ template "card" . }}
+    {{ end }}
+    </div>
+{{ end }}
+
+{{ define "card" }}
+      <div class="film-card">
+        <a href="/movie/{{ .Id }}">
+        <img src="/files/mini/{{ .Poster }}">
+        <div class="info">
+          <div class="title">{{ .Title }}</div>
+          <div class="year">{{ .Average }}</div>
+        </div>
+        </a>
+      </div>
+{{ end }}

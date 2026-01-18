@@ -1,0 +1,19 @@
+{{ define "home" }}
+    {{ template "header" .Title }}
+    {{ template "welcome" }}
+    {{ template "split" "Losowe filmy" }}
+    {{ template "cards" .Movies }}
+    {{ template "footer" }}
+{{ end }}
+
+{{ define "welcome" }}
+    <section class="hero">
+      <div>
+        <br>
+        <div class="title">Witaj na stronie serwisu</div>
+        <div class="subtitle">Odkryj najnowsze hity kinowe — pełne emocji, akcji i zapierających dech w piersiach momentów.</div>
+        <a href="/" class="cta-btn">Pokaż inne losowe</a>
+      </div>
+      <div class="hero-overlay"></div>
+    </section>
+{{ end }}
